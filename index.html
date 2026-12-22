@@ -2,219 +2,143 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>黄金帝国 - 金币大亨</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>黄金帝国 2.0</title>
 <style>
+:root{--gold:#ffd45a;--gold2:#ff9f1c;--bg:#10131d;--panel:#1b2232;--muted:#9ba8bd;--green:#65e6a5}
 *{box-sizing:border-box}
-body{
- margin:0;background:#101522;color:#fff;
- font-family:system-ui,sans-serif;
- padding:20px 16px 40px;
-}
-.app{max-width:520px;margin:auto}
-header{text-align:center;margin:12px 0 24px}
-h1{color:#ffd66b;font-size:27px;margin:5px}
-.sub{color:#9da8bd;font-size:13px}
-.panel{
- background:#1b2435;border:1px solid #344258;
- border-radius:18px;padding:18px;margin-bottom:16px;
-}
-.balance{text-align:center}
-.money{font-size:36px;font-weight:800;color:#ffd66b}
-.stats{display:flex;justify-content:space-around;
- margin-top:15px;color:#b9c4d6;font-size:13px}
-.coin-area{text-align:center;padding:15px}
-.coin{
- width:180px;height:180px;border-radius:50%;
- border:8px solid #ffdc75;
- background:radial-gradient(circle,#ffeaa0,#e9a719 65%,#9c5b05);
- box-shadow:0 0 35px #e9a71955,inset 0 0 20px #fff8;
- font-size:82px;cursor:pointer;
- transition:transform .08s;touch-action:manipulation;
-}
-.coin:active{transform:scale(.92)}
-.hint{color:#9da8bd;font-size:13px;margin-top:12px}
-.section-title{color:#ffd66b;font-size:18px;font-weight:700}
-.shop-item{
- display:flex;align-items:center;gap:12px;
- background:#253146;padding:13px;
- border-radius:13px;margin-top:10px;
-}
-.item-icon{font-size:30px}
-.item-info{flex:1;min-width:0}
-.item-name{font-weight:700}
-.item-desc{font-size:12px;color:#aab6c9;margin-top:4px}
-.buy{
- border:0;border-radius:10px;background:#eab747;
- color:#30200a;padding:10px 12px;
- font-weight:700;min-width:92px;
-}
-.buy:disabled{opacity:.4}
-button{cursor:pointer}
-.footer{text-align:center;color:#718097;font-size:12px;margin:25px}
-.reset{
- background:transparent;color:#9da8bd;
- border:1px solid #526078;border-radius:10px;
- padding:10px 18px;
-}
-.toast{color:#ffd66b;min-height:24px;text-align:center}
+body{margin:0;background:radial-gradient(circle at top,#28314b,#10131d 55%);color:#f5f6fb;font-family:system-ui,-apple-system,"Microsoft Yahei",sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 40px}
+header{text-align:center;padding:14px 0 18px}
+h1{margin:0;color:var(--gold);font-size:30px;text-shadow:0 3px 20px #ffae0066}
+.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.stat,.panel{background:#1b2232eF;border:1px solid #ffffff12;border-radius:16px;padding:13px;box-shadow:0 8px 24px #0003}
+.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;margin-top:4px;font-size:17px;color:#fff;overflow-wrap:anywhere}
+.hero{text-align:center;background:linear-gradient(145deg,#302b3b,#1c2333);border:1px solid #ffd45a44;border-radius:20px;padding:20px 14px;margin-bottom:12px}
+.coin{width:154px;height:154px;border-radius:50%;border:7px solid #ffe89b;background:radial-gradient(circle at 35% 28%,#fff2a8,#ffc52d 45%,#c87808 82%);box-shadow:0 8px 0 #925008,0 12px 30px #ffb00055,inset 0 0 0 5px #e99b18;display:grid;place-items:center;margin:14px auto;color:#8a4b00;font-size:76px;cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .08s}
+.coin:active{transform:scale(.94) translateY(4px);box-shadow:0 3px 0 #925008}
+.hero .hint{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:7px;margin:12px 0;overflow:auto}
+.tab{border:1px solid #ffffff18;background:#202a3d;color:#cbd4e4;border-radius:12px;padding:10px 14px;font-weight:700;white-space:nowrap}
+.tab.active{background:#ffce4a;color:#382300;border-color:#ffce4a}
+.panel{margin-bottom:12px}
+.panel h2{font-size:17px;margin:0 0 12px;color:var(--gold)}
+.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #ffffff10}
+.item:first-of-type{border-top:0}
+.emoji{font-size:30px;width:42px;text-align:center}
+.info{flex:1;min-width:0}.info b{display:block;font-size:14px}.info small{display:block;color:var(--muted);font-size:11px;margin-top:3px;line-height:1.5}
+.buy{background:linear-gradient(135deg,#ffdc70,#ffab24);border:0;border-radius:10px;padding:9px 11px;color:#422700;font-weight:800;min-width:92px}
+.buy:disabled{background:#465064;color:#aab3c2}
+.progress{height:8px;background:#101522;border-radius:10px;overflow:hidden;margin-top:7px}.bar{height:100%;background:linear-gradient(90deg,#ffb52e,#ffe88b);width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.action{width:100%;background:#29364c;color:#fff;border:1px solid #ffffff18;border-radius:12px;padding:12px;text-align:left}
+.action b{display:block;color:var(--gold);margin-bottom:4px}.action small{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#fff;color:#32230a;padding:11px 16px;border-radius:12px;font-weight:700;transition:.2s;pointer-events:none;z-index:5;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#657187;font-size:11px;padding:12px}
+@media(max-width:420px){.stat{padding:10px 8px}.stat strong{font-size:14px}.coin{width:138px;height:138px;font-size:68px}.buy{min-width:82px;padding:8px 7px;font-size:12px}}
 </style>
 </head>
 <body>
-<div class="app">
-<header>
- <div class="sub">YOUR OWN TYCOON EMPIRE</div>
- <h1>👑 黄金帝国</h1>
- <div class="sub">从一枚金币，建立你的商业帝国</div>
-</header>
-
-<div class="panel balance">
- <div class="sub">你的帝国资产</div>
- <div class="money" id="money">0</div>
- <div class="stats">
-  <div>点击收益<br><b id="clickPower">+1</b></div>
-  <div>每秒收入<br><b id="income">0</b></div>
-  <div>总点击<br><b id="clicks">0</b></div>
- </div>
+<div class="wrap">
+<header><h1>👑 黄金帝国 2.0</h1><div class="sub">从一枚金币，建立你的黄金王朝</div></header>
+<div class="stats">
+ <div class="stat"><small>💰 当前金币</small><strong id="money">0</strong></div>
+ <div class="stat"><small>⚙️ 每秒收入</small><strong id="rate">0</strong></div>
+ <div class="stat"><small>✨ 永久加成</small><strong id="bonus">0%</strong></div>
 </div>
-
-<div class="panel coin-area">
- <div class="section-title">点击金币，赚取财富</div>
- <div style="height:20px"></div>
- <button class="coin" id="coin">🪙</button>
- <div class="hint">点击金币获得金币！</div>
- <div class="toast" id="toast"></div>
+<section class="hero">
+ <div style="color:var(--gold);font-weight:800">点击金币赚取财富</div>
+ <button class="coin" id="coin" aria-label="点击赚金币">＄</button>
+ <div class="hint">每次点击获得 <b id="clickPower">1</b> 金币</div>
+ <div class="hint" id="tapMsg" style="margin-top:7px;color:var(--green)">帝国正在等待你的建设！</div>
+</section>
+<div class="tabs">
+ <button class="tab active" data-tab="buildings">🏗️ 建筑</button>
+ <button class="tab" data-tab="upgrades">⬆️ 升级</button>
+ <button class="tab" data-tab="quests">📜 任务</button>
+ <button class="tab" data-tab="rebirth">👑 转生</button>
 </div>
-
-<div class="panel">
- <div class="section-title">🏪 帝国升级商店</div>
- <div id="shop"></div>
+<section class="panel" id="buildings"><h2>🏗️ 帝国建筑</h2><div id="buildingList"></div></section>
+<section class="panel hidden" id="upgrades"><h2>⬆️ 科技与强化</h2><div id="upgradeList"></div></section>
+<section class="panel hidden" id="quests"><h2>📜 帝国任务</h2><div id="questList"></div></section>
+<section class="panel hidden" id="rebirth"><h2>👑 帝国传承</h2><p class="note">转生会重置金币和普通建筑，但保留永久加成。每次转生获得传承星，永久提升所有收入。</p><div class="item"><div class="emoji">🌟</div><div class="info"><b>传承星：<span id="stars">0</span></b><small>每颗传承星增加 10% 点击与自动收入。</small></div></div><div class="item"><div class="info"><b>下一次转生要求</b><small id="rebirthNeed"></small></div><button class="buy" id="rebirthBtn">转生</button></div></section>
+<section class="panel"><h2>📊 帝国概况</h2><div class="grid2"><div class="action"><b>累计赚取</b><span id="earned">0</span></div><div class="action"><b>总建筑数</b><span id="owned">0</span></div><div class="action"><b>点击次数</b><span id="clicks">0</span></div><div class="action"><b>完成任务</b><span id="done">0</span></div></div><p class="note">进度自动保存在当前浏览器。清除浏览器数据可能导致存档丢失。</p><button class="action" id="reset" style="margin-top:8px"><b>🗑️ 重置游戏</b><small>删除本机存档，从头开始（谨慎操作）</small></button></section>
+<footer>黄金帝国 2.0 · 祝你早日成为金币大亨</footer>
 </div>
-
-<div class="panel">
- <div class="section-title">📜 帝国成就</div>
- <p id="achievement" class="sub">初出茅庐：赚取第一枚金币</p>
-</div>
-
-<div style="text-align:center">
- <button class="reset" id="reset">重置游戏进度</button>
-</div>
-<div class="footer">黄金帝国 · 你的财富传奇才刚刚开始</div>
-</div>
-
+<div class="toast" id="toast"></div>
 <script>
 const buildings=[
- {name:"勤劳矿工",icon:"⛏️",desc:"每秒生产1金币",
-  base:15,power:1,count:0},
- {name:"黄金矿场",icon:"🏭",desc:"每秒生产8金币",
-  base:100,power:8,count:0},
- {name:"商业银行",icon:"🏦",desc:"每秒生产45金币",
-  base:650,power:45,count:0},
- {name:"黄金宫殿",icon:"🏰",desc:"每秒生产250金币",
-  base:4000,power:250,count:0}
+ {id:'mine',name:'小型金矿',icon:'⛏️',base:15,rate:0.3,desc:'挖出稳定的金币'},
+ {id:'cart',name:'黄金运输队',icon:'🚚',base:100,rate:2,desc:'把黄金运往市场'},
+ {id:'bank',name:'皇家银行',icon:'🏦',base:650,rate:12,desc:'让金币自己生金币'},
+ {id:'exchange',name:'黄金交易所',icon:'📈',base:4200,rate:75,desc:'掌控黄金市场'},
+ {id:'palace',name:'黄金宫殿',icon:'🏰',base:28000,rate:520,desc:'帝国财富的象征'},
+ {id:'temple',name:'黄金神殿',icon:'✨',base:180000,rate:3600,desc:'传说中的财富圣地'}
 ];
-
-let state={
- money:0,clicks:0,clickPower:1,
- totalEarned:0,buildings:buildings,
- lastTime:Date.now()
-};
-
-function income(){
- return state.buildings.reduce((sum,b)=>
- sum+b.power*b.count,0);
-}
-function cost(b){
- return Math.floor(b.base*Math.pow(1.16,b.count));
-}
-function fmt(n){
- if(n>=1e9)return (n/1e9).toFixed(2)+"B";
- if(n>=1e6)return (n/1e6).toFixed(2)+"M";
- if(n>=1e3)return (n/1e3).toFixed(1)+"K";
- return Math.floor(n).toLocaleString("zh-CN");
-}
-function save(){
- state.lastTime=Date.now();
- localStorage.setItem("goldEmpireSave",JSON.stringify(state));
-}
-function load(){
- const raw=localStorage.getItem("goldEmpireSave");
- if(raw){
-  try{
-   const old=JSON.parse(raw);
-   state={...state,...old};
-   state.buildings=buildings.map((b,i)=>({
-    ...b,count:old.buildings?.[i]?.count||0
-   }));
-   const away=Math.min(
-    86400,Math.max(0,(Date.now()-state.lastTime)/1000)
-   );
-   const reward=income()*away;
-   state.money+=reward;
-   state.totalEarned+=reward;
-   if(reward>0)setTimeout(()=>
-    alert("欢迎回来！离线期间获得 "+fmt(reward)+" 金币！"),500);
-  }catch(e){console.log("存档读取失败",e)}
- }
-}
+const upgrades=[
+ {id:'finger',name:'黄金手套',icon:'🧤',base:50,desc:'点击收益 ×2',kind:'click'},
+ {id:'tools',name:'精良矿镐',icon:'⚒️',base:180,desc:'所有建筑产量 ×1.5',kind:'income'},
+ {id:'market',name:'市场策略',icon:'📊',base:1200,desc:'所有建筑产量 ×2',kind:'income'},
+ {id:'royal',name:'王室科技',icon:'🔬',base:9000,desc:'所有收入 ×2',kind:'all'},
+ {id:'legend',name:'点金术',icon:'🪄',base:70000,desc:'点击收益 ×5',kind:'click'}
+];
+const quests=[
+ {id:'q1',name:'第一桶金',desc:'累计赚取 100 金币',goal:100,reward:50,type:'earned'},
+ {id:'q2',name:'小小企业家',desc:'拥有 5 座建筑',goal:5,reward:250,type:'owned'},
+ {id:'q3',name:'财富滚雪球',desc:'累计赚取 5,000 金币',goal:5000,reward:1200,type:'earned'},
+ {id:'q4',name:'帝国大亨',desc:'拥有 20 座建筑',goal:20,reward:8000,type:'owned'},
+ {id:'q5',name:'黄金传奇',desc:'累计赚取 100,000 金币',goal:100000,reward:30000,type:'earned'}
+];
+const fresh=()=>({money:0,earned:0,clicks:0,stars:0,buildings:{},upgrades:{},quests:{},last:Date.now()});
+let s=fresh();
+function load(){try{const x=JSON.parse(localStorage.getItem('goldEmpire2'));if(x)s={...fresh(),...x,buildings:x.buildings||{},upgrades:x.upgrades||{},quests:x.quests||{}}}catch(e){}}
+function save(){s.last=Date.now();localStorage.setItem('goldEmpire2',JSON.stringify(s))}
+function fmt(n){if(n<1000)return Math.floor(n).toLocaleString('zh-CN');const units=['K','M','B','T','Qa'];let i=-1;while(n>=1000&&i<units.length-1){n/=1000;i++}return n.toFixed(n>=100?0:n>=10?1:2)+units[i]}
+function count(){return Object.values(s.buildings).reduce((a,b)=>a+b,0)}
+function mult(){let m=1+s.stars*.1;for(const u of upgrades){if(s.upgrades[u.id]){if(u.kind==='income'||u.kind==='all')m*=u.id==='tools'?1.5:2}}return m}
+function clickMult(){let m=1+s.stars*.1;if(s.upgrades.finger)m*=2;if(s.upgrades.legend)m*=5;if(s.upgrades.royal)m*=2;return m}
+function rate(){return buildings.reduce((a,b)=>a+(s.buildings[b.id]||0)*b.rate,0)*mult()}
+function power(){return clickMult()}
+function cost(b){return Math.ceil(b.base*Math.pow(1.16,s.buildings[b.id]||0))}
+function upgradeCost(u){return Math.ceil(u.base*Math.pow(3,s.upgrades[u.id]||0))}
+function add(n){s.money+=n;s.earned+=n}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1700)}
+function buyBuilding(id){let b=buildings.find(x=>x.id===id),c=cost(b);if(s.money<c)return toast('金币还不够哦！');s.money-=c;s.buildings[id]=(s.buildings[id]||0)+1;render();save()}
+function buyUpgrade(id){let u=upgrades.find(x=>x.id===id);if(s.upgrades[id])return;let c=upgradeCost(u);if(s.money<c)return toast('金币还不够哦！');s.money-=c;s.upgrades[id]=1;toast('升级成功：'+u.name);render();save()}
+function claim(id){let q=quests.find(x=>x.id===id);if(s.quests[id])return;let v=q.type==='earned'?s.earned:count();if(v<q.goal)return toast('任务还没完成！');s.quests[id]=1;add(q.reward);toast('任务完成！获得 '+fmt(q.reward)+' 金币');render();save()}
 function render(){
- document.getElementById("money").textContent=fmt(state.money);
- document.getElementById("clickPower").textContent="+"+fmt(state.clickPower);
- document.getElementById("income").textContent=fmt(income());
- document.getElementById("clicks").textContent=fmt(state.clicks);
-
- document.getElementById("shop").innerHTML=
- state.buildings.map((b,i)=>`
- <div class="shop-item">
-  <div class="item-icon">${b.icon}</div>
-  <div class="item-info">
-   <div class="item-name">${b.name} Lv.${b.count}</div>
-   <div class="item-desc">${b.desc}</div>
-  </div>
-  <button class="buy" data-buy="${i}"
-   ${state.money<cost(b)?"disabled":""}>
-   ${fmt(cost(b))} 🪙
-  </button>
- </div>`).join("");
-
- document.getElementById("achievement").textContent=
- state.totalEarned>=100000?"🏆 帝国之王：财富已达十万！":
- state.totalEarned>=1000?"🥇 商业新贵：财富超过一千！":
- state.clicks>=1?"🌱 财富启程：继续努力！":
- "初出茅庐：赚取第一枚金币";
+ document.getElementById('money').textContent=fmt(s.money);
+ document.getElementById('rate').textContent=fmt(rate())+'/秒';
+ document.getElementById('bonus').textContent=Math.round((mult()-1)*100)+'%';
+ document.getElementById('clickPower').textContent=fmt(power());
+ document.getElementById('stars').textContent=s.stars;
+ document.getElementById('earned').textContent=fmt(s.earned);
+ document.getElementById('owned').textContent=count();
+ document.getElementById('clicks').textContent=s.clicks;
+ document.getElementById('done').textContent=Object.keys(s.quests).filter(k=>s.quests[k]).length;
+ document.getElementById('buildingList').innerHTML=buildings.map(b=>{let c=cost(b),n=s.buildings[b.id]||0;return `<div class="item"><div class="emoji">${b.icon}</div><div class="info"><b>${b.name} × ${n}</b><small>${b.desc} · 每座 ${fmt(b.rate)}/秒</small></div><button class="buy" onclick="buyBuilding('${b.id}')" ${s.money<c?'disabled':''}>💰 ${fmt(c)}</button></div>`}).join('');
+ document.getElementById('upgradeList').innerHTML=upgrades.map(u=>{let bought=!!s.upgrades[u.id],c=upgradeCost(u);return `<div class="item"><div class="emoji">${u.icon}</div><div class="info"><b>${u.name}</b><small>${u.desc}</small></div><button class="buy" onclick="buyUpgrade('${u.id}')" ${bought||s.money<c?'disabled':''}>${bought?'已购买':'💰 '+fmt(c)}</button></div>`}).join('');
+ document.getElementById('questList').innerHTML=quests.map(q=>{let v=q.type==='earned'?s.earned:count(),done=!!s.quests[q.id],p=Math.min(100,v/q.goal*100);return `<div class="item"><div class="emoji">🎯</div><div class="info"><b>${q.name} ${done?'✓':''}</b><small>${q.desc} · 奖励 ${fmt(q.reward)} 金币</small><div class="progress"><div class="bar" style="width:${p}%"></div></div><small>${fmt(Math.min(v,q.goal))} / ${fmt(q.goal)}</small></div><button class="buy" onclick="claim('${q.id}')" ${done||v<q.goal?'disabled':''}>${done?'已领取':'领取'}</button></div>`}).join('');
+ let need=Math.max(100000,Math.pow(s.stars+1,2)*100000);
+ document.getElementById('rebirthNeed').textContent='累计赚取 '+fmt(need)+' 金币；当前累计 '+fmt(s.earned);
+ document.getElementById('rebirthBtn').disabled=s.earned<need;
 }
-document.getElementById("coin").addEventListener("click",()=>{
- state.money+=state.clickPower;
- state.totalEarned+=state.clickPower;
- state.clicks++;
- render();
-});
-document.getElementById("shop").addEventListener("click",e=>{
- const btn=e.target.closest("[data-buy]");
- if(!btn)return;
- const b=state.buildings[Number(btn.dataset.buy)];
- const price=cost(b);
- if(state.money<price)return;
- state.money-=price;
- b.count++;
- render();
- save();
-});
-document.getElementById("reset").addEventListener("click",()=>{
- if(!confirm("确定要清空全部游戏进度吗？"))return;
- localStorage.removeItem("goldEmpireSave");
- location.reload();
-});
+document.getElementById('coin').addEventListener('click',()=>{let n=power();add(n);s.clicks++;document.getElementById('tapMsg').textContent='叮！获得 '+fmt(n)+' 金币';render()});
+document.getElementById('rebirthBtn').onclick=()=>{let need=Math.max(100000,Math.pow(s.stars+1,2)*100000);if(s.earned<need)return;s.stars++;s.money=0;s.earned=0;s.clicks=0;s.buildings={};s.upgrades={};s.quests={};toast('传承成功！永久加成提升！');render();save()};
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));['buildings','upgrades','quests','rebirth'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==t.dataset.tab))});
+document.getElementById('reset').onclick=()=>{if(confirm('确定删除全部进度吗？此操作无法撤销。')){s=fresh();save();render();toast('游戏已重置')}};
 load();
-render();
-setInterval(()=>{
- const earned=income()/10;
- state.money+=earned;
- state.totalEarned+=earned;
- render();
-},100);
+let away=Math.max(0,Math.min((Date.now()-(s.last||Date.now()))/1000,60*60*24*7));
+if(away>10&&rate()>0){let gain=rate()*away*.5;add(gain);toast('欢迎回来！离线收益 '+fmt(gain)+' 金币')}
+s.last=Date.now();render();save();
+setInterval(()=>{let n=rate()/10;if(n>0)add(n);render()},100);
 setInterval(save,5000);
-window.addEventListener("beforeunload",save);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+window.addEventListener('beforeunload',save);
 </script>
 </body>
 </html>
